@@ -1,0 +1,18 @@
+---
+interface Props {
+  date: Date;
+  format?: 'long' | 'month' | 'short';
+  class?: string;
+}
+const { date, format = 'long', class: className } = Astro.props;
+const opts: Intl.DateTimeFormatOptions =
+  format === 'month'
+    ? { year: 'numeric', month: 'short', timeZone: 'UTC' }
+    : format === 'short'
+      ? { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }
+      : { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
+---
+
+<time datetime={date.toISOString().slice(0, 10)} class:list={['font-mono', className]}>
+  {date.toLocaleDateString('en-US', opts)}
+</time>

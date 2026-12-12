@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FormattedDate from '@/components/FormattedDate.astro';
+import PaperActions from '@/components/PaperActions.astro';
+import Prose from '@/components/Prose.astro';
+import Ticker from '@/components/Ticker.astro';
+import { getPapers, readTime } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const papers = await getPapers();
+  return papers.map((paper) => ({ params: { slug: paper.id }, props: { paper } }));
+}
+
+const { paper } = Astro.props;
+const { title, abstract, date, category, ticker, exchange, pdfUrl, authors } = paper.data;
+const minutes = readTime(paper);
+const { Content } = await render(paper);
+---
+
+<BaseLayout title={title} description={abstract}>
+  <article>
+    <header class="mb-10 max-w-reading space-y-5 border-b border-subtle pb-8">
+      <p class="flex flex-wrap items-center gap-2">
+        <span class="tag">{category}</span>
+        {ticker && <Ticker symbol={ticker} exchange={exchange} />}
+      </p>
+      <h1>{title}</h1>
+      <p class="text-lg text-secondary">{abstract}</p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <FormattedDate date={date} />
+        <span aria-hidden="true">·</span>
+        <span class="font-mono">{minutes} min read</span>
+        {authors && <><span aria-hidden="true">·</span><span>{authors}</span></>}
+      </p>
+      <PaperActions pdfUrl={pdfUrl} title={title} />
+    </header>
+    <Prose variant="paper"><Content /></Prose>
+  </article>
+  <p class="mt-12"><a href="/papers"><span aria-hidden="true">←</span> All papers</a></p>
+</BaseLayout>

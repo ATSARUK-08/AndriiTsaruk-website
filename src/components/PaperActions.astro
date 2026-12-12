@@ -1,0 +1,23 @@
+---
+/** Action bar for a paper. Hidden PDF buttons when no pdfUrl. */
+interface Props {
+  pdfUrl?: string;
+  title: string;
+}
+const { pdfUrl, title } = Astro.props;
+---
+
+{
+  pdfUrl && (
+    <div class="flex flex-wrap gap-3">
+      <a href={pdfUrl} target="_blank" rel="noopener" class="btn btn-primary">
+        View PDF <span aria-hidden="true">↗</span>
+        <span class="sr-only">of {title} (opens in a new tab)</span>
+      </a>
+      <a href={pdfUrl} download class="btn btn-secondary">
+        Download PDF <span aria-hidden="true">↓</span>
+        <span class="sr-only">of {title}</span>
+      </a>
+    </div>
+  )
+}

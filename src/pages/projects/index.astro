@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects } from '@/lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects">
+  <header class="mb-10 max-w-reading space-y-4">
+    <p class="eyebrow">Projects</p>
+    <h1>Projects</h1>
+    <p class="text-secondary">Stock pitches, coverage reports and analytics work.</p>
+  </header>
+  <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {projects.map((project) => <li><ProjectCard project={project} headingLevel="h2" /></li>)}
+  </ul>
+</BaseLayout>

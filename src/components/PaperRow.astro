@@ -1,0 +1,34 @@
+---
+/** Editorial list row: Date | Title + 1-line abstract | Category + PDF indicator. */
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import Ticker from './Ticker.astro';
+
+interface Props {
+  paper: CollectionEntry<'papers'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { paper, headingLevel = 'h3' } = Astro.props;
+const { title, abstract, date, category, ticker, exchange, pdfUrl } = paper.data;
+const Heading = headingLevel;
+---
+
+<li class="border-b border-subtle last:border-b-0">
+  <a
+    href={`/papers/${paper.id}`}
+    class="link-plain group grid gap-2 py-5 md:grid-cols-[8.5rem_1fr_auto] md:gap-6"
+  >
+    <FormattedDate date={date} format="short" class="pt-0.5 text-sm text-muted" />
+    <div class="min-w-0">
+      <Heading class="font-serif text-lg font-semibold leading-snug group-hover:text-accent">
+        {title}
+      </Heading>
+      <p class="mt-1 line-clamp-2 text-secondary md:line-clamp-1">{abstract}</p>
+    </div>
+    <div class="flex items-start gap-2 md:justify-end">
+      {ticker && <Ticker symbol={ticker} exchange={exchange} />}
+      <span class="tag">{category}</span>
+      {pdfUrl && <span class="tag" title="PDF available">PDF</span>}
+    </div>
+  </a>
+</li>

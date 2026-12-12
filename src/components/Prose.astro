@@ -1,0 +1,15 @@
+---
+/**
+ * Wrapper for long-form content. `variant="paper"` switches to the serif
+ * reading body (18px desktop / 16px mobile) with 820px breakouts for tables.
+ */
+interface Props {
+  variant?: 'default' | 'paper';
+  class?: string;
+}
+const { variant = 'default', class: className } = Astro.props;
+---
+
+<div class:list={['prose', variant === 'paper' && 'prose-paper', className]}>
+  <slot />
+</div>

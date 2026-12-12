@@ -1,0 +1,65 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FormattedDate from '@/components/FormattedDate.astro';
+import Prose from '@/components/Prose.astro';
+import Ticker from '@/components/Ticker.astro';
+import { getProjects } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, category, summary, date, role, metric, tags, links, coverImage, coverAlt, ticker, exchange } = project.data;
+const paper = links.paper ? await getEntry('papers', links.paper) : undefined;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article>
+    <header class="mb-10 max-w-reading space-y-4">
+      <p class="flex items-center gap-3"><span class="eyebrow">{category}</span>{ticker && <Ticker symbol={ticker} exchange={exchange} />}</p>
+      <h1>{title}</h1>
+      <p class="text-lg text-secondary">{summary}</p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <FormattedDate date={date} format="month" />
+        {role && <><span aria-hidden="true">·</span><span>{role}</span></>}
+      </p>
+      {
+        metric && (
+          <p class="flex items-baseline gap-2">
+            <span class="tabular font-mono text-2xl font-medium text-accent">{metric.value}</span>
+            <span class="text-muted">{metric.label}</span>
+          </p>
+        )
+      }
+      <div class="flex flex-wrap gap-3 pt-2">
+        {paper && <a href={`/papers/${paper.id}`} class="btn btn-primary">Read the report</a>}
+        {links.live && <a href={links.live} class="btn btn-secondary">Live site <span aria-hidden="true">↗</span></a>}
+        {links.repo && <a href={links.repo} class="btn btn-secondary">Source code <span aria-hidden="true">↗</span></a>}
+      </div>
+    </header>
+    {
+      coverImage && (
+        <img
+          src={coverImage}
+          alt={coverAlt ?? ''}
+          width="1280"
+          height="720"
+          class="mb-10 aspect-video w-full max-w-wide rounded-card border border-subtle object-cover"
+        />
+      )
+    }
+    <Prose><Content /></Prose>
+    {
+      tags.length > 0 && (
+        <ul class="mt-10 flex flex-wrap gap-1.5" aria-label="Tags">
+          {tags.map((t) => <li class="tag">{t}</li>)}
+        </ul>
+      )
+    }
+  </article>
+  <p class="mt-12"><a href="/projects"><span aria-hidden="true">←</span> All projects</a></p>
+</BaseLayout>

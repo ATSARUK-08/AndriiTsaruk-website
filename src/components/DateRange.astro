@@ -1,0 +1,14 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  start: Date;
+  end?: Date;
+  class?: string;
+}
+const { start, end, class: className } = Astro.props;
+---
+
+<span class:list={['font-mono text-sm text-muted', className]}>
+  <FormattedDate date={start} format="month" /> &ndash; {end ? <FormattedDate date={end} format="month" /> : 'Present'}
+</span>

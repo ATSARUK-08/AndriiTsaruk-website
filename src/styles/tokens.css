@@ -1,0 +1,107 @@
+/*
+ * Design tokens: the single source of truth for the site's look.
+ * Source: Design Brief #1 (Gemini). Change values here, not in components.
+ *
+ * 1. Raw tokens are plain CSS variables on :root, swapped for dark mode via
+ *    [data-theme="dark"] on <html>.
+ * 2. The @theme inline block maps them to Tailwind utilities, so
+ *    `bg-surface`, `text-secondary`, `border-subtle` etc. follow the theme.
+ */
+
+:root {
+  /* Color: light (default) */
+  --bg-primary: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-muted: #f2f0eb;
+  --text-primary: #14181f;
+  --text-secondary: #4a5568;
+  --text-muted: #5a6577;
+  --accent-primary: #1b365d;
+  --accent-hover: #122642;
+  --text-on-accent: #ffffff;
+  --border-subtle: #e5e2dc;
+  --border-strong: #cbd5e1;
+
+  /* Typography */
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --text-body: 1rem;
+  --leading-body: 1.6;
+  --text-prose: 1rem; /* 16px mobile */
+  --leading-prose: 1.7;
+  --text-h1: clamp(2rem, 4vw, 2.75rem);
+  --leading-h1: 1.15;
+  --tracking-h1: -0.02em;
+  --text-h2: clamp(1.375rem, 2.5vw, 1.75rem);
+  --leading-h2: 1.25;
+
+  /* Layout */
+  --width-site: 65rem; /* 1040px */
+  --width-reading: 68ch; /* ~700px */
+  --width-wide: 820px; /* tables / figures in papers */
+  --gutter: 16px;
+
+  /* Shape and motion */
+  --radius-card: 8px;
+  --shadow-card-hover: 0 4px 14px rgb(20 24 31 / 0.06);
+  --duration-link: 150ms;
+  --duration-card: 180ms;
+  --ease: ease;
+
+  color-scheme: light;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-prose: 1.125rem; /* 18px desktop */
+  }
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0f1419;
+  --bg-surface: #161d26;
+  --bg-muted: #1e2733;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #7c8ea6;
+  --accent-primary: #60a5fa;
+  --accent-hover: #93c5fd;
+  --text-on-accent: #0f1419;
+  --border-subtle: #263241;
+  --border-strong: #3b4b5e;
+  --shadow-card-hover: 0 4px 14px rgb(0 0 0 / 0.35);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-muted-bg: var(--bg-muted);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--text-on-accent);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --container-site: var(--width-site);
+  --container-reading: var(--width-reading);
+  --container-wide: var(--width-wide);
+
+  --radius-card: var(--radius-card);
+}

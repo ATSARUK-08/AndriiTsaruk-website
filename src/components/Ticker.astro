@@ -1,0 +1,13 @@
+---
+/** Unified ticker mark: `NYSE: AZO` with the exchange muted. */
+interface Props {
+  symbol: string;
+  exchange?: string;
+}
+const { symbol, exchange } = Astro.props;
+---
+
+<span class="ticker">
+  {exchange && <span class="ticker-exchange">{exchange}:</span>}
+  <span class="ticker-symbol">{symbol}</span>
+</span>
