@@ -1,34 +1,28 @@
 ---
-title: Example equity research report
-abstract: Short abstract shown on the Papers list and as the page description.
+title: "Example Co. (XYZ): Example report title"
+abstract: One-line abstract shown in the list and under the title.
 date: 2026-03-01
-type: Equity research
+category: Equity research
 ticker: XYZ
-# Optional: put the PDF in public/papers/ and uncomment the line below
-# to show "View PDF" and "Download PDF" links.
-# pdf: /papers/example.pdf
+# pdfUrl: /papers/example.pdf   (uncomment once a PDF is in public/papers/)
 tags: [Placeholder]
 featured: true
-draft: false
 ---
 
-## Investment thesis
+## Executive summary
 
-Placeholder text. This file also exercises the long-form elements the
-reading typography needs to handle.
+Placeholder paragraph to test the serif reading body.
 
-> Blockquotes for key takeaways or pull quotes.
+> A pull quote for the key takeaway.
 
-### Valuation summary
+| Metric        |   Value |
+| ------------- | ------: |
+| Current price |  $80.00 |
+| Target price  | $100.00 |
+| Upside        |   25.0% |
 
-| Metric        | Value  |
-| ------------- | -----: |
-| Price target  | $100   |
-| Upside        | 15%    |
-| Rating        | Buy    |
+## Thesis
 
-- Bullet lists
-- For risks and catalysts
+**1. First point.** Placeholder.
 
-1. Numbered lists
-2. For step-by-step reasoning
+**2. Second point.** Placeholder.

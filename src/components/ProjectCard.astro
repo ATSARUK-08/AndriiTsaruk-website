@@ -1,17 +1,57 @@
 ---
+/**
+ * Project card. With `coverImage`: 16:9 cover on top. Without: text-and-metric
+ * card (eyebrow, title, 2-line summary, optional metric, tags). No empty box.
+ */
 import type { CollectionEntry } from 'astro:content';
-import FormattedDate from './FormattedDate.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
 }
-const { project } = Astro.props;
-const { title, summary, date, tags } = project.data;
+const { project, headingLevel = 'h3' } = Astro.props;
+const { title, category, summary, metric, tags, coverImage, coverAlt } = project.data;
+const Heading = headingLevel;
 ---
 
-<article>
-  <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
-  <p><FormattedDate date={date} format="month" /></p>
-  <p>{summary}</p>
-  {tags.length > 0 && <ul aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
-</article>
+<a href={`/projects/${project.id}`} class="card group flex h-full flex-col overflow-hidden">
+  {
+    coverImage && (
+      <div class="aspect-video overflow-hidden border-b border-subtle">
+        <img
+          src={coverImage}
+          alt={coverAlt ?? ''}
+          loading="lazy"
+          decoding="async"
+          width="1280"
+          height="720"
+          class="size-full object-cover"
+        />
+      </div>
+    )
+  }
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <p class="eyebrow">{category}</p>
+    <Heading class="font-sans text-lg font-semibold leading-snug tracking-tight group-hover:text-accent">
+      {title}
+    </Heading>
+    <p class="line-clamp-2 text-secondary">{summary}</p>
+    {
+      metric && (
+        <p class="flex items-baseline gap-2">
+          <span class="tabular font-mono text-xl font-medium text-accent">{metric.value}</span>
+          <span class="text-sm text-muted">{metric.label}</span>
+        </p>
+      )
+    }
+    {
+      tags.length > 0 && (
+        <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Tags">
+          {tags.map((t) => (
+            <li class="tag">{t}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</a>

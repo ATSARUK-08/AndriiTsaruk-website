@@ -2,9 +2,9 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
-import PdfLinks from '@/components/PdfLinks.astro';
+import PaperActions from '@/components/PaperActions.astro';
 import Prose from '@/components/Prose.astro';
-import { getPapers } from '@/lib/content';
+import { getPapers, readTime } from '@/lib/content';
 
 export async function getStaticPaths() {
   const papers = await getPapers();
@@ -12,20 +12,29 @@ export async function getStaticPaths() {
 }
 
 const { paper } = Astro.props;
-const { title, abstract, date, type, ticker, pdf, tags } = paper.data;
+const { title, abstract, date, category, ticker, pdfUrl, authors } = paper.data;
+const minutes = readTime(paper);
 const { Content } = await render(paper);
 ---
 
 <BaseLayout title={title} description={abstract}>
   <article>
-    <header>
-      <p>{type}{ticker && <> &middot; {ticker}</>}</p>
+    <header class="mb-10 max-w-reading space-y-5 border-b border-subtle pb-8">
+      <p class="flex flex-wrap items-center gap-2">
+        <span class="tag">{category}</span>
+        {ticker && <span class="tag">{ticker}</span>}
+      </p>
       <h1>{title}</h1>
-      <p><FormattedDate date={date} /></p>
-      {tags.length > 0 && <ul aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
-      {pdf && <PdfLinks href={pdf} title={title} />}
+      <p class="text-lg text-secondary">{abstract}</p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <FormattedDate date={date} />
+        <span aria-hidden="true">·</span>
+        <span class="font-mono">{minutes} min read</span>
+        {authors && <><span aria-hidden="true">·</span><span>{authors}</span></>}
+      </p>
+      <PaperActions pdfUrl={pdfUrl} title={title} />
     </header>
-    <Prose><Content /></Prose>
+    <Prose variant="paper"><Content /></Prose>
   </article>
-  <a href="/papers">All papers</a>
+  <p class="mt-12"><a href="/papers"><span aria-hidden="true">←</span> All papers</a></p>
 </BaseLayout>

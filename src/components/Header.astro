@@ -1,19 +1,65 @@
 ---
 import { nav, site } from '@/data/site';
+import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
 ---
 
-<header>
-  <a href="/">{site.name}</a>
-  <nav aria-label="Main">
-    <ul>
+<header class="border-b border-subtle">
+  <div class="container-site flex h-16 items-center justify-between gap-4">
+    <a href="/" class="link-plain font-serif text-lg font-semibold tracking-tight hover:text-primary">
+      {site.name}
+    </a>
+
+    <div class="flex items-center gap-2 md:gap-6">
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-6 text-sm">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class="link-plain text-secondary hover:text-accent aria-[current=page]:font-medium aria-[current=page]:text-accent"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        class="inline-flex size-9 items-center justify-center rounded-md border border-subtle text-secondary hover:border-strong hover:text-primary md:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-button
+      >
+        <span class="sr-only">Menu</span>
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path data-menu-icon="open" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path data-menu-icon="close" class="hidden" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Main" class="hidden border-t border-subtle md:hidden" data-menu>
+    <ul class="container-site flex flex-col py-2">
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="link-plain block py-3 text-base text-secondary hover:text-accent aria-[current=page]:font-medium aria-[current=page]:text-accent"
+            >
               {item.label}
             </a>
           </li>
@@ -22,3 +68,25 @@ const isActive = (href: string) =>
     </ul>
   </nav>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      button.querySelector('[data-menu-icon="open"]')?.classList.toggle('hidden', open);
+      button.querySelector('[data-menu-icon="close"]')?.classList.toggle('hidden', !open);
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

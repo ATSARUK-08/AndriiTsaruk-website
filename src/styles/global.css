@@ -2,11 +2,256 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
+
 @import "./tokens.css";
 
+/* Tailwind `dark:` follows the data-theme attribute, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  html {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  .h1 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h1);
+    line-height: var(--leading-h1);
+    letter-spacing: var(--tracking-h1);
+    font-weight: 600;
+  }
+
+  h2,
+  .h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    font-weight: 600;
+  }
+
+  time,
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Text links: muted underline that turns accent on hover. */
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--border-strong);
+    transition:
+      color var(--duration-link) var(--ease),
+      text-decoration-color var(--duration-link) var(--ease);
+  }
+  a:hover {
+    color: var(--accent-primary);
+    text-decoration-color: var(--accent-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--width-site);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Links that should not get the text-link underline (cards, nav, buttons). */
+  .link-plain {
+    text-decoration: none;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .card {
+    display: block;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform var(--duration-card) var(--ease),
+      border-color var(--duration-card) var(--ease),
+      box-shadow var(--duration-card) var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card-hover);
+    color: inherit;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--duration-link) var(--ease),
+      border-color var(--duration-link) var(--ease),
+      color var(--duration-link) var(--ease);
+  }
+  .btn-primary {
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: var(--text-on-accent);
+  }
+  .btn-secondary {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-muted);
+    color: var(--text-primary);
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg-muted);
+    color: var(--text-secondary);
+  }
+
+}
+
 /*
- * Base element styles and long-form (prose) overrides go below once
- * Design Brief #1 lands. Long-form content is rendered inside the
- * <Prose> component, which is the hook for headings, tables,
- * blockquotes and code in Papers and Projects.
+ * Prose overrides live outside @layer so they win over the Typography
+ * plugin, which registers .prose in the utilities layer.
  */
+/* Long-form prose. Map Tailwind Typography colors to tokens. */
+.prose {
+  --tw-prose-body: var(--text-primary);
+  --tw-prose-headings: var(--text-primary);
+  --tw-prose-lead: var(--text-secondary);
+  --tw-prose-links: var(--accent-primary);
+  --tw-prose-bold: var(--text-primary);
+  --tw-prose-counters: var(--text-muted);
+  --tw-prose-bullets: var(--border-strong);
+  --tw-prose-hr: var(--border-subtle);
+  --tw-prose-quotes: var(--text-primary);
+  --tw-prose-quote-borders: var(--accent-primary);
+  --tw-prose-captions: var(--text-muted);
+  --tw-prose-code: var(--text-primary);
+  --tw-prose-pre-code: var(--text-primary);
+  --tw-prose-pre-bg: var(--bg-muted);
+  --tw-prose-th-borders: var(--border-strong);
+  --tw-prose-td-borders: var(--border-subtle);
+  max-width: var(--width-reading);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+.prose :where(h1, h2, h3):not(:where(.not-prose *)) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.prose :where(code, pre):not(:where(.not-prose *)) {
+  font-family: var(--font-mono);
+}
+.prose :where(blockquote):not(:where(.not-prose *)) {
+  font-style: normal;
+  font-weight: 400;
+  border-left-width: 2px;
+}
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+.prose :where(thead th):not(:where(.not-prose *)) {
+  background: var(--bg-muted);
+  padding: 0.5rem 0.75rem;
+}
+.prose :where(tbody td):not(:where(.not-prose *)) {
+  padding: 0.5rem 0.75rem;
+}
+.prose :where(a):not(:where(.not-prose *)) {
+  text-decoration-color: var(--border-strong);
+}
+
+/* Papers: serif reading body, wider breakouts for tables and figures. */
+.prose-paper {
+  max-width: var(--width-wide);
+  font-family: var(--font-serif);
+  font-size: var(--text-prose);
+  line-height: var(--leading-prose);
+}
+.prose-paper > * {
+  max-width: var(--width-reading);
+}
+.prose-paper > :where(table, figure, .wide) {
+  max-width: var(--width-wide);
+}
+.prose-paper table {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 767px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

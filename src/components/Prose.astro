@@ -1,16 +1,15 @@
 ---
 /**
- * Wrapper for long-form content (paper and project bodies, About page).
- * Uses the Tailwind Typography `prose` class as the single hook for
- * headings, tables, blockquotes, lists and code. Restyle via tokens and
- * prose overrides in global.css once the design brief lands.
+ * Wrapper for long-form content. `variant="paper"` switches to the serif
+ * reading body (18px desktop / 16px mobile) with 820px breakouts for tables.
  */
 interface Props {
+  variant?: 'default' | 'paper';
   class?: string;
 }
-const { class: className } = Astro.props;
+const { variant = 'default', class: className } = Astro.props;
 ---
 
-<div class:list={['prose', className]}>
+<div class:list={['prose', variant === 'paper' && 'prose-paper', className]}>
   <slot />
 </div>

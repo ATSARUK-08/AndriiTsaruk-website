@@ -2,11 +2,42 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ExperienceItem from '@/components/ExperienceItem.astro';
 import { getExperience } from '@/lib/content';
+import { site } from '@/data/site';
+
+const edu = site.education;
 
 const items = await getExperience();
+const work = items.filter((i) => i.data.kind === 'work');
+const leadership = items.filter((i) => i.data.kind === 'leadership');
 ---
 
 <BaseLayout title="Experience">
-  <h1>Experience</h1>
-  {items.map((item) => <ExperienceItem item={item} />)}
+  <header class="mb-12">
+    <p class="eyebrow mb-3">Experience</p>
+    <h1>Work, research and leadership</h1>
+  </header>
+
+  <section aria-labelledby="work" class="mb-16">
+    <h2 id="work" class="mb-6 border-b border-subtle pb-3">Work experience</h2>
+    {work.map((item) => <ExperienceItem item={item} />)}
+  </section>
+
+  <section aria-labelledby="leadership" class="mb-16">
+    <h2 id="leadership" class="mb-6 border-b border-subtle pb-3">Research &amp; leadership</h2>
+    {leadership.map((item) => <ExperienceItem item={item} />)}
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education" class="mb-6 border-b border-subtle pb-3">Education</h2>
+    <div class="grid gap-2 md:grid-cols-[11rem_1fr] md:gap-8">
+      <span class="pt-1 font-mono text-sm text-muted">{edu.dates}</span>
+      <div>
+        <h3 class="text-lg font-semibold leading-snug">{edu.school}</h3>
+        <p class="text-secondary">{edu.degree} &middot; {edu.location}</p>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-secondary marker:text-strong">
+          {edu.details.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PaperCard from '@/components/PaperCard.astro';
+import PaperRow from '@/components/PaperRow.astro';
 import { getPapers } from '@/lib/content';
 
 const papers = await getPapers();
 ---
 
 <BaseLayout title="Papers">
-  <h1>Papers</h1>
-  {papers.map((paper) => <PaperCard paper={paper} />)}
+  <header class="mb-10 max-w-reading space-y-4">
+    <p class="eyebrow">Papers</p>
+    <h1>Research &amp; papers</h1>
+    <p class="text-secondary">Equity research reports and stock pitches, newest first.</p>
+  </header>
+  <ul class="border-t border-subtle">
+    {papers.map((paper) => <PaperRow paper={paper} headingLevel="h2" />)}
+  </ul>
 </BaseLayout>

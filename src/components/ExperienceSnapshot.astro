@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DateRange from './DateRange.astro';
+
+interface Props {
+  items: CollectionEntry<'experience'>[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="divide-y divide-subtle">
+  {
+    items.map(({ data }) => (
+      <li class="grid gap-1 py-4 md:grid-cols-[1fr_auto] md:items-baseline md:gap-6">
+        <div>
+          <p class="font-semibold">{data.role}</p>
+          <p class="text-secondary">{data.organization}</p>
+        </div>
+        <DateRange start={data.start} end={data.end} />
+      </li>
+    ))
+  }
+</ol>

@@ -1,29 +1,63 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
-import PaperCard from '@/components/PaperCard.astro';
-import { getPapers, getProjects } from '@/lib/content';
+import PaperRow from '@/components/PaperRow.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import ExperienceSnapshot from '@/components/ExperienceSnapshot.astro';
+import { getExperience, getFeaturedProjects, getPapers } from '@/lib/content';
 import { site } from '@/data/site';
 
-const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const projects = await getFeaturedProjects(3);
 const papers = (await getPapers()).filter((p) => p.data.featured).slice(0, 3);
+const experience = (await getExperience()).filter((e) => e.data.kind === 'work').slice(0, 3);
 ---
 
 <BaseLayout>
-  <section aria-labelledby="hero-title">
-    <h1 id="hero-title">{site.name}</h1>
-    <p>Headline and intro copy pending Design Brief #1.</p>
+  <section aria-labelledby="hero-title" class="grid items-center gap-10 pb-16 md:grid-cols-[1fr_auto] md:pb-24">
+    <div class="max-w-2xl space-y-5">
+      <h1 id="hero-title">{site.name}</h1>
+      <p class="text-lg font-medium text-primary">{site.positioning}</p>
+      <p class="text-secondary">{site.intro}</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/projects" class="btn btn-primary">View Projects</a>
+        {
+          site.resume ? (
+            <a href={site.resume} class="btn btn-secondary">Resume PDF</a>
+          ) : (
+            <a href="/papers" class="btn btn-secondary">Read Papers</a>
+          )
+        }
+      </div>
+    </div>
+    {
+      site.portrait && (
+        <img
+          src={site.portrait}
+          alt={`Portrait of ${site.name}`}
+          width="280"
+          height="350"
+          class="hidden aspect-[4/5] w-64 rounded-card border border-subtle object-cover md:block"
+        />
+      )
+    }
   </section>
 
-  <section aria-labelledby="featured-projects">
-    <h2 id="featured-projects">Featured projects</h2>
-    {projects.map((project) => <ProjectCard project={project} />)}
-    <a href="/projects">All projects</a>
+  <section aria-labelledby="featured-projects" class="pb-16">
+    <SectionHeader id="featured-projects" title="Featured projects" href="/projects" linkLabel="View all projects" />
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+    </ul>
   </section>
 
-  <section aria-labelledby="featured-papers">
-    <h2 id="featured-papers">Featured papers</h2>
-    {papers.map((paper) => <PaperCard paper={paper} />)}
-    <a href="/papers">All papers</a>
+  <section aria-labelledby="selected-papers" class="pb-16">
+    <SectionHeader id="selected-papers" title="Selected papers" href="/papers" linkLabel="All papers" />
+    <ul>
+      {papers.map((paper) => <PaperRow paper={paper} />)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="experience-snapshot">
+    <SectionHeader id="experience-snapshot" title="Experience" href="/experience" linkLabel="Full experience" />
+    <ExperienceSnapshot items={experience} />
   </section>
 </BaseLayout>

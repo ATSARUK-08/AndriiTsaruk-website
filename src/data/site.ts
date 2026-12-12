@@ -3,12 +3,27 @@
 export const site = {
   name: 'Andrii Tsaruk',
   title: 'Andrii Tsaruk',
-  description: 'Personal website: experience, projects and papers.',
-  // Placeholder contact details. Fill in before launch.
-  email: '',
+  positioning: 'One-line positioning statement.',
+  description:
+    'Personal website: experience, projects and papers.',
+  intro:
+    'Two-sentence intro. Replaced with real copy once the repository is private.',
+  availability: 'Availability line.',
+  email: 'name@example.com',
+  // Optional portrait under public/, e.g. '/portrait.jpg'. Empty hides the slot.
+  portrait: '',
+  // Path under public/ or leave empty to hide the "Resume PDF" button.
+  resume: '',
   links: {
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/',
     github: '',
+  },
+  education: {
+    school: 'University name',
+    degree: 'Degree',
+    location: 'City, State',
+    dates: 'Expected 20XX',
+    details: ['Major, minor, GPA', 'Relevant coursework', 'Organizations'],
   },
 };
 

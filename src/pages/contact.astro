@@ -4,11 +4,14 @@ import { site } from '@/data/site';
 ---
 
 <BaseLayout title="Contact">
-  <h1>Contact</h1>
-  <ul>
-    {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
-    {site.links.linkedin && <li><a href={site.links.linkedin}>LinkedIn</a></li>}
-    {site.links.github && <li><a href={site.links.github}>GitHub</a></li>}
-  </ul>
-  <p>Contact details pending. Set them in src/data/site.ts.</p>
+  <header class="mb-10 max-w-reading space-y-4">
+    <p class="eyebrow">Contact</p>
+    <h1>Get in touch</h1>
+    <p class="text-secondary">{site.availability} The best way to reach me is email or LinkedIn.</p>
+  </header>
+  <div class="flex flex-wrap gap-3">
+    {site.email && <a href={`mailto:${site.email}`} class="btn btn-primary">Email me</a>}
+    {site.links.linkedin && <a href={site.links.linkedin} class="btn btn-secondary" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>}
+    {site.links.github && <a href={site.links.github} class="btn btn-secondary" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>}
+  </div>
 </BaseLayout>

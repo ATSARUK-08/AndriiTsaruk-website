@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Prose from '@/components/Prose.astro';
+import { site } from '@/data/site';
 ---
 
-<BaseLayout title="About">
-  <h1>About</h1>
+<BaseLayout title="About" description={`About ${site.name}`}>
+  <header class="mb-10 max-w-reading">
+    <p class="eyebrow mb-3">About</p>
+    <h1>About</h1>
+  </header>
   <Prose>
-    <p>Bio copy pending Design Brief #1.</p>
+    <p class="lead">Lead paragraph placeholder.</p>
+    <p>Bio placeholder. Real copy is added once the repository is private.</p>
+    <h2>Tools I use</h2>
+    <p>Placeholder.</p>
   </Prose>
 </BaseLayout>

@@ -12,17 +12,34 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    // Eyebrow above the title, e.g. "Equity research"
+    category: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
     role: z.string().optional(),
+    // Optional single outcome or metric callout on the text card.
+    metric: z
+      .object({
+        value: z.string(),
+        label: z.string(),
+      })
+      .optional(),
+    // Tech stack / tool tags shown at the bottom of the card.
     tags: z.array(z.string()).default([]),
+    // Optional 16:9 cover. Path under public/, e.g. "/projects/acme.svg".
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
     links: z
       .object({
         repo: z.url().optional(),
         live: z.url().optional(),
+        // Slug of a related paper in src/content/papers
+        paper: z.string().optional(),
       })
       .default({}),
     featured: z.boolean().default(false),
+    // Lower numbers sort first among featured items.
+    order: z.number().default(100),
     draft: z.boolean().default(false),
   }),
 });
@@ -33,13 +50,16 @@ const papers = defineCollection({
     title: z.string(),
     abstract: z.string(),
     date: z.coerce.date(),
-    // e.g. "Equity research", "Mini pitch", "Academic paper"
-    type: z.string().default('Paper'),
+    // Category tag, e.g. "Equity research", "Mini pitch"
+    category: z.string().default('Paper'),
     // Optional ticker for equity research, e.g. "WFC"
     ticker: z.string().optional(),
     // Optional PDF. Put the file in public/papers/ and reference it as
-    // "/papers/<file>.pdf". Enables the View / Download links.
-    pdf: z.string().optional(),
+    // "/papers/<file>.pdf". Without it the PDF buttons are hidden.
+    pdfUrl: z.string().optional(),
+    // Estimated read time in minutes. Computed from the body when omitted.
+    readTime: z.number().optional(),
+    authors: z.string().optional(),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
@@ -51,6 +71,8 @@ const experience = defineCollection({
   schema: z.object({
     organization: z.string(),
     role: z.string(),
+    // "work" or "leadership", used to group the Experience page.
+    kind: z.enum(['work', 'leadership']).default('work'),
     location: z.string().optional(),
     start: z.coerce.date(),
     // Leave out for a current role.

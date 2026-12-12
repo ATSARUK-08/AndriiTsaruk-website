@@ -4,6 +4,24 @@ import { site } from '@/data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <p>&copy; {year} {site.name}</p>
+<footer class="mt-16 border-t border-subtle">
+  <div class="container-site flex flex-col gap-6 py-10 text-sm md:flex-row md:items-end md:justify-between">
+    <div class="space-y-2">
+      <p class="text-secondary">{site.availability}</p>
+      {
+        site.email && (
+          <a href={`mailto:${site.email}`} class="font-medium">
+            {site.email}
+          </a>
+        )
+      }
+    </div>
+    <div class="flex flex-col gap-3 md:items-end">
+      <ul class="flex gap-5">
+        {site.links.linkedin && <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>}
+        {site.links.github && <li><a href={site.links.github} rel="me noopener">GitHub</a></li>}
+      </ul>
+      <p class="text-muted">&copy; {year} {site.name}</p>
+    </div>
+  </div>
 </footer>
