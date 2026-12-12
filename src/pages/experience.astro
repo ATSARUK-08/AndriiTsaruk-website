@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ExperienceItem from '@/components/ExperienceItem.astro';
 import { getExperience } from '@/lib/content';
 import { site } from '@/data/site';
+import ResumeLink from '@/components/ResumeLink.astro';
 
 const edu = site.education;
 
@@ -14,7 +15,10 @@ const leadership = items.filter((i) => i.data.kind === 'leadership');
 <BaseLayout title="Experience">
   <header class="mb-12">
     <p class="eyebrow mb-3">Experience</p>
-    <h1>Work, research and leadership</h1>
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h1>Work, research and leadership</h1>
+      <ResumeLink variant="button" class="self-start md:self-auto md:shrink-0" />
+    </div>
   </header>
 
   <section aria-labelledby="work" class="mb-16">

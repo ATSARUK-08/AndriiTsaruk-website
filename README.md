@@ -21,6 +21,7 @@ npm run check     # type-check pages and content
 | Dark mode                    | `[data-theme="dark"]` in tokens.css  |
 | Global styles                | `src/styles/global.css`                |
 | Name, nav, contact links     | `src/data/site.ts`                     |
+| Resume PDF / portrait        | `resumeUrl` / `portrait` in site.ts    |
 | Pages / routes               | `src/pages/`                           |
 | Reusable components          | `src/components/`                      |
 | Projects                     | `src/content/projects/*.md`            |

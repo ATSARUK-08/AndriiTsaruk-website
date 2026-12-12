@@ -1,0 +1,25 @@
+---
+/** Resume link. Renders nothing when site.resumeUrl is empty. */
+import { site } from '@/data/site';
+
+interface Props {
+  variant?: 'button' | 'text';
+  label?: string;
+  class?: string;
+}
+const { variant = 'text', label = 'Resume PDF', class: className } = Astro.props;
+---
+
+{
+  site.resumeUrl && (
+    <a
+      href={site.resumeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[variant === 'button' && 'btn btn-secondary', className]}
+    >
+      {label} <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  )
+}

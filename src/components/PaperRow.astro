@@ -2,13 +2,14 @@
 /** Editorial list row: Date | Title + 1-line abstract | Category + PDF indicator. */
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import Ticker from './Ticker.astro';
 
 interface Props {
   paper: CollectionEntry<'papers'>;
   headingLevel?: 'h2' | 'h3';
 }
 const { paper, headingLevel = 'h3' } = Astro.props;
-const { title, abstract, date, category, ticker, pdfUrl } = paper.data;
+const { title, abstract, date, category, ticker, exchange, pdfUrl } = paper.data;
 const Heading = headingLevel;
 ---
 
@@ -25,7 +26,7 @@ const Heading = headingLevel;
       <p class="mt-1 line-clamp-2 text-secondary md:line-clamp-1">{abstract}</p>
     </div>
     <div class="flex items-start gap-2 md:justify-end">
-      {ticker && <span class="tag">{ticker}</span>}
+      {ticker && <Ticker symbol={ticker} exchange={exchange} />}
       <span class="tag">{category}</span>
       {pdfUrl && <span class="tag" title="PDF available">PDF</span>}
     </div>

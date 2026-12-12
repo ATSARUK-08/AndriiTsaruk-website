@@ -1,5 +1,6 @@
 ---
 import { site } from '@/data/site';
+import ResumeLink from './ResumeLink.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -20,6 +21,8 @@ const year = new Date().getFullYear();
       <ul class="flex gap-5">
         {site.links.linkedin && <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>}
         {site.links.github && <li><a href={site.links.github} rel="me noopener">GitHub</a></li>}
+        {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+        {site.resumeUrl && <li><ResumeLink label="Resume" /></li>}
       </ul>
       <p class="text-muted">&copy; {year} {site.name}</p>
     </div>

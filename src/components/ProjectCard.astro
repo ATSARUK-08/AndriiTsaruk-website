@@ -4,13 +4,14 @@
  * card (eyebrow, title, 2-line summary, optional metric, tags). No empty box.
  */
 import type { CollectionEntry } from 'astro:content';
+import Ticker from './Ticker.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
   headingLevel?: 'h2' | 'h3';
 }
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, category, summary, metric, tags, coverImage, coverAlt } = project.data;
+const { title, category, summary, metric, tags, coverImage, coverAlt, ticker, exchange } = project.data;
 const Heading = headingLevel;
 ---
 
@@ -31,7 +32,10 @@ const Heading = headingLevel;
     )
   }
   <div class="flex flex-1 flex-col gap-3 p-5">
-    <p class="eyebrow">{category}</p>
+    <div class="flex items-center justify-between gap-3">
+      <p class="eyebrow">{category}</p>
+      {ticker && <Ticker symbol={ticker} exchange={exchange} />}
+    </div>
     <Heading class="font-sans text-lg font-semibold leading-snug tracking-tight group-hover:text-accent">
       {title}
     </Heading>

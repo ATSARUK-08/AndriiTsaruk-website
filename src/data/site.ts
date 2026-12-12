@@ -12,8 +12,8 @@ export const site = {
   email: 'name@example.com',
   // Optional portrait under public/, e.g. '/portrait.jpg'. Empty hides the slot.
   portrait: '',
-  // Path under public/ or leave empty to hide the "Resume PDF" button.
-  resume: '',
+  // Resume PDF under public/, e.g. '/resume.pdf'. Empty hides every resume link.
+  resumeUrl: '',
   links: {
     linkedin: 'https://www.linkedin.com/',
     github: '',

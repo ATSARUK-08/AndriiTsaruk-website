@@ -4,6 +4,7 @@ abstract: One-line abstract shown in the list and under the title.
 date: 2026-03-01
 category: Equity research
 ticker: XYZ
+exchange: NYSE
 # pdfUrl: /papers/example.pdf   (uncomment once a PDF is in public/papers/)
 tags: [Placeholder]
 featured: true

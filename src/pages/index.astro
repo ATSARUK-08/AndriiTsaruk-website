@@ -6,6 +6,7 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import ExperienceSnapshot from '@/components/ExperienceSnapshot.astro';
 import { getExperience, getFeaturedProjects, getPapers } from '@/lib/content';
 import { site } from '@/data/site';
+import ResumeLink from '@/components/ResumeLink.astro';
 
 const projects = await getFeaturedProjects(3);
 const papers = (await getPapers()).filter((p) => p.data.featured).slice(0, 3);
@@ -13,20 +14,26 @@ const experience = (await getExperience()).filter((e) => e.data.kind === 'work')
 ---
 
 <BaseLayout>
-  <section aria-labelledby="hero-title" class="grid items-center gap-10 pb-16 md:grid-cols-[1fr_auto] md:pb-24">
-    <div class="max-w-2xl space-y-5">
+  <section
+    aria-labelledby="hero-title"
+    class:list={[
+      'pb-16 md:pb-24',
+      site.portrait && 'md:grid md:grid-cols-[1fr_250px] md:items-center md:gap-12',
+    ]}
+  >
+    <div class="max-w-reading space-y-5">
+      {
+        site.portrait && (
+          <img src={site.portrait} alt={`Portrait of ${site.name}`} width="72" height="72" class="portrait-avatar md:hidden" />
+        )
+      }
       <h1 id="hero-title">{site.name}</h1>
       <p class="text-lg font-medium text-primary">{site.positioning}</p>
       <p class="text-secondary">{site.intro}</p>
-      <div class="flex flex-wrap gap-3 pt-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
         <a href="/projects" class="btn btn-primary">View Projects</a>
-        {
-          site.resume ? (
-            <a href={site.resume} class="btn btn-secondary">Resume PDF</a>
-          ) : (
-            <a href="/papers" class="btn btn-secondary">Read Papers</a>
-          )
-        }
+        <a href="/papers" class="btn btn-secondary">Read Papers</a>
+        <ResumeLink class="text-sm" />
       </div>
     </div>
     {
@@ -34,9 +41,9 @@ const experience = (await getExperience()).filter((e) => e.data.kind === 'work')
         <img
           src={site.portrait}
           alt={`Portrait of ${site.name}`}
-          width="280"
-          height="350"
-          class="hidden aspect-[4/5] w-64 rounded-card border border-subtle object-cover md:block"
+          width="250"
+          height="313"
+          class="portrait hidden w-[250px] md:block"
         />
       )
     }

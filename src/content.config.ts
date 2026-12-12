@@ -24,6 +24,9 @@ const projects = defineCollection({
         label: z.string(),
       })
       .optional(),
+    // Optional ticker mark for company-focused projects, e.g. "AZO" / "NYSE"
+    ticker: z.string().optional(),
+    exchange: z.string().optional(),
     // Tech stack / tool tags shown at the bottom of the card.
     tags: z.array(z.string()).default([]),
     // Optional 16:9 cover. Path under public/, e.g. "/projects/acme.svg".
@@ -54,6 +57,8 @@ const papers = defineCollection({
     category: z.string().default('Paper'),
     // Optional ticker for equity research, e.g. "WFC"
     ticker: z.string().optional(),
+    // Optional exchange shown before the ticker, e.g. "NYSE"
+    exchange: z.string().optional(),
     // Optional PDF. Put the file in public/papers/ and reference it as
     // "/papers/<file>.pdf". Without it the PDF buttons are hidden.
     pdfUrl: z.string().optional(),

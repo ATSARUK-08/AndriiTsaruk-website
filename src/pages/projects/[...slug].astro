@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
 import Prose from '@/components/Prose.astro';
+import Ticker from '@/components/Ticker.astro';
 import { getProjects } from '@/lib/content';
 
 export async function getStaticPaths() {
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, category, summary, date, role, metric, tags, links, coverImage, coverAlt } = project.data;
+const { title, category, summary, date, role, metric, tags, links, coverImage, coverAlt, ticker, exchange } = project.data;
 const paper = links.paper ? await getEntry('papers', links.paper) : undefined;
 const { Content } = await render(project);
 ---
@@ -19,7 +20,7 @@ const { Content } = await render(project);
 <BaseLayout title={title} description={summary}>
   <article>
     <header class="mb-10 max-w-reading space-y-4">
-      <p class="eyebrow">{category}</p>
+      <p class="flex items-center gap-3"><span class="eyebrow">{category}</span>{ticker && <Ticker symbol={ticker} exchange={exchange} />}</p>
       <h1>{title}</h1>
       <p class="text-lg text-secondary">{summary}</p>
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">

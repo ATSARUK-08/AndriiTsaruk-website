@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
 import PaperActions from '@/components/PaperActions.astro';
 import Prose from '@/components/Prose.astro';
+import Ticker from '@/components/Ticker.astro';
 import { getPapers, readTime } from '@/lib/content';
 
 export async function getStaticPaths() {
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { paper } = Astro.props;
-const { title, abstract, date, category, ticker, pdfUrl, authors } = paper.data;
+const { title, abstract, date, category, ticker, exchange, pdfUrl, authors } = paper.data;
 const minutes = readTime(paper);
 const { Content } = await render(paper);
 ---
@@ -22,7 +23,7 @@ const { Content } = await render(paper);
     <header class="mb-10 max-w-reading space-y-5 border-b border-subtle pb-8">
       <p class="flex flex-wrap items-center gap-2">
         <span class="tag">{category}</span>
-        {ticker && <span class="tag">{ticker}</span>}
+        {ticker && <Ticker symbol={ticker} exchange={exchange} />}
       </p>
       <h1>{title}</h1>
       <p class="text-lg text-secondary">{abstract}</p>

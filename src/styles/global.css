@@ -152,6 +152,56 @@
     color: var(--text-primary);
   }
 
+  /* Ticker mark (Brief #1.5). Optional exchange prefix in muted text. */
+  .ticker {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    transition:
+      border-color var(--duration-link) var(--ease),
+      color var(--duration-link) var(--ease);
+  }
+  .ticker-exchange {
+    color: var(--text-muted);
+  }
+  :is(.card, .group):hover .ticker {
+    border-color: var(--border-strong);
+  }
+  :is(.card, .group):hover .ticker-symbol {
+    color: var(--accent-primary);
+  }
+
+  /* Portrait (Brief #1.5): 4:5, 12px radius, hairline border, dimmed in dark mode. */
+  .portrait {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+  .portrait-avatar {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+  [data-theme="dark"] :is(.portrait, .portrait-avatar) {
+    filter: brightness(0.92);
+  }
+
   .tag {
     display: inline-block;
     font-family: var(--font-mono);
