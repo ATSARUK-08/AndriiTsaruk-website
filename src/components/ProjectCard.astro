@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, date, tags } = project.data;
+---
+
+<article>
+  <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
+  <p><FormattedDate date={date} format="month" /></p>
+  <p>{summary}</p>
+  {tags.length > 0 && <ul aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+</article>

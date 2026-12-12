@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PaperCard from '@/components/PaperCard.astro';
+import { getPapers } from '@/lib/content';
+
+const papers = await getPapers();
+---
+
+<BaseLayout title="Papers">
+  <h1>Papers</h1>
+  {papers.map((paper) => <PaperCard paper={paper} />)}
+</BaseLayout>

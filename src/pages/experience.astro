@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ExperienceItem from '@/components/ExperienceItem.astro';
+import { getExperience } from '@/lib/content';
+
+const items = await getExperience();
+---
+
+<BaseLayout title="Experience">
+  <h1>Experience</h1>
+  {items.map((item) => <ExperienceItem item={item} />)}
+</BaseLayout>

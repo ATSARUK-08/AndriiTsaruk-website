@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import Prose from './Prose.astro';
+
+interface Props {
+  item: CollectionEntry<'experience'>;
+}
+const { item } = Astro.props;
+const { organization, role, location, start, end, url } = item.data;
+const { Content } = await render(item);
+---
+
+<article>
+  <h3>{role}</h3>
+  <p>
+    {url ? <a href={url}>{organization}</a> : organization}
+    {location && <> &middot; {location}</>}
+  </p>
+  <p>
+    <FormattedDate date={start} format="month" /> &ndash;
+    {end ? <FormattedDate date={end} format="month" /> : 'Present'}
+  </p>
+  <Prose><Content /></Prose>
+</article>

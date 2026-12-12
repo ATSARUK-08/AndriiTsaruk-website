@@ -1,0 +1,19 @@
+/*
+ * Design tokens: the single source of truth for the site's look.
+ *
+ * Intentionally empty. Values will come from Design Brief #1.
+ *
+ * Anything declared inside @theme becomes both a CSS variable and a
+ * Tailwind utility. Examples of the slots we expect to fill:
+ *
+ *   --color-bg, --color-surface, --color-text, --color-muted,
+ *   --color-accent, --color-border           -> bg-bg, text-accent, ...
+ *   --font-sans, --font-serif, --font-mono    -> font-sans, font-serif, ...
+ *   --text-*  (type scale)                    -> text-body, text-display, ...
+ *   --spacing-* / --container-*               -> spacing and content widths
+ *   --radius-*, --shadow-*                    -> rounded-*, shadow-*
+ *
+ * Reference: https://tailwindcss.com/docs/theme
+ */
+@theme {
+}

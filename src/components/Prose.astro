@@ -1,0 +1,16 @@
+---
+/**
+ * Wrapper for long-form content (paper and project bodies, About page).
+ * Uses the Tailwind Typography `prose` class as the single hook for
+ * headings, tables, blockquotes, lists and code. Restyle via tokens and
+ * prose overrides in global.css once the design brief lands.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose', className]}>
+  <slot />
+</div>

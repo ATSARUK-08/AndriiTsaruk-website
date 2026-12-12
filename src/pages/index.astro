@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import PaperCard from '@/components/PaperCard.astro';
+import { getPapers, getProjects } from '@/lib/content';
+import { site } from '@/data/site';
+
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const papers = (await getPapers()).filter((p) => p.data.featured).slice(0, 3);
+---
+
+<BaseLayout>
+  <section aria-labelledby="hero-title">
+    <h1 id="hero-title">{site.name}</h1>
+    <p>Headline and intro copy pending Design Brief #1.</p>
+  </section>
+
+  <section aria-labelledby="featured-projects">
+    <h2 id="featured-projects">Featured projects</h2>
+    {projects.map((project) => <ProjectCard project={project} />)}
+    <a href="/projects">All projects</a>
+  </section>
+
+  <section aria-labelledby="featured-papers">
+    <h2 id="featured-papers">Featured papers</h2>
+    {papers.map((paper) => <PaperCard paper={paper} />)}
+    <a href="/papers">All papers</a>
+  </section>
+</BaseLayout>

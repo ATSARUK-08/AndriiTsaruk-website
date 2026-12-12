@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Contact">
+  <h1>Contact</h1>
+  <ul>
+    {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+    {site.links.linkedin && <li><a href={site.links.linkedin}>LinkedIn</a></li>}
+    {site.links.github && <li><a href={site.links.github}>GitHub</a></li>}
+  </ul>
+  <p>Contact details pending. Set them in src/data/site.ts.</p>
+</BaseLayout>

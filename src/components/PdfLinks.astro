@@ -1,0 +1,13 @@
+---
+/** "View PDF" opens in a new tab; "Download" asks the browser to save it. */
+interface Props {
+  href: string;
+  title: string;
+}
+const { href, title } = Astro.props;
+---
+
+<p>
+  <a href={href} target="_blank" rel="noopener">View PDF<span class="sr-only"> of {title} (opens in a new tab)</span></a>
+  <a href={href} download>Download PDF<span class="sr-only"> of {title}</span></a>
+</p>

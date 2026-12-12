@@ -1,0 +1,12 @@
+/* Global stylesheet: imported once by the base layout. */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import "./tokens.css";
+
+/*
+ * Base element styles and long-form (prose) overrides go below once
+ * Design Brief #1 lands. Long-form content is rendered inside the
+ * <Prose> component, which is the hook for headings, tables,
+ * blockquotes and code in Papers and Projects.
+ */

@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FormattedDate from '@/components/FormattedDate.astro';
+import Prose from '@/components/Prose.astro';
+import { getProjects } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, date, role, tags, links } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p><FormattedDate date={date} format="month" />{role && <> &middot; {role}</>}</p>
+      {tags.length > 0 && <ul aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+      <p>
+        {links.live && <a href={links.live}>Live site</a>}
+        {links.repo && <a href={links.repo}>Source code</a>}
+      </p>
+    </header>
+    <Prose><Content /></Prose>
+  </article>
+  <a href="/projects">All projects</a>
+</BaseLayout>
